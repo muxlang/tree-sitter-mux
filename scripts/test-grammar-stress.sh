@@ -20,7 +20,7 @@ PY
   result=$?
   set -e
 
-  if [[ $result -ne 0 && $result -ne 1 ]] || ! rg -q '\(ERROR' "$output"; then
+  if [[ $result -ne 0 && $result -ne 1 ]] || ! grep -Fq '(ERROR' "$output"; then
     cat "$output" >&2
     printf 'Malformed comparison stress failed (%s prefixes, status %s)\n' "$count" "$result" >&2
     exit 1
