@@ -5,22 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.7.0] - 2026-10-08
+## [Unreleased]
+
+## [0.7.0] - 2026-12-18
 
 ### Added
 - **Mux-maintained Neovim plugin**: Install `tree-sitter-mux` with a Neovim
   plugin manager to enable `.mux` file detection, Tree-sitter highlighting, and
   the `mux lsp` client. Addresses muxlang/mux-context#22.
+- Cover binary expressions continued after a trailing operator, generic type
+  declarations, and comparison and membership combinations in the corpus.
 
 ### Changed
 - **Optional and result variant highlighting**: `some`, `ok`, and `err` use the
   same constant captures in calls and match patterns.
-
-## [Unreleased]
-
-### Added
-- Cover binary expressions continued after a trailing operator in the corpus.
 - Sync the vendored syntax matrix's line-continuation rule.
+
+### Fixed
+- Keep valid membership chains after relational comparisons while bounding
+  recovery time for malformed `<` input in editor buffers.
 
 ## [0.6.0] - 2026-08-20
 
