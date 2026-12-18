@@ -28,6 +28,10 @@ the exact newline rule, including rejecting a leading operator on a new line.
 The `line_continuation.examples` in `syntax-matrix.json` describe compiler
 validity; this grammar may still parse the examples marked invalid.
 
+Relational comparisons can feed membership tests: `1 < 2 in [true]` parses as
+`(1 < 2) in [true]`. Membership may continue when the next collection contains
+booleans. Equality binds outside these expressions.
+
 ---
 
 ## Layout
@@ -56,7 +60,11 @@ tree-sitter test                  # run corpus tests
 tree-sitter parse <file.mux>      # parse a file
 ```
 
-CI runs `tree-sitter generate` + `tree-sitter test` plus a SonarQube scan.
+On Linux, run `bash scripts/test-grammar-stress.sh` to check malformed comparison
+recovery under a time and memory limit. It uses GNU `timeout`; CI runs it on
+Ubuntu.
+
+CI runs parser generation, the corpus and stress tests, and a SonarQube scan.
 
 ---
 

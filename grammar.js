@@ -22,6 +22,7 @@ module.exports = grammar({
     [$.match_arm, $.statement],
     [$.primary_expression, $.call_target],
     [$.primary_expression, $.call_target, $.type_path],
+    [$.call_target, $.type_path],
     [$.primary_expression, $.member_object],
     [$.primary_expression, $.member_object, $.type_path],
     [$.member_object, $.type_path],
@@ -128,13 +129,10 @@ module.exports = grammar({
     // a `match` arm and used after it. The compiler's definite-assignment
     // analysis is what rejects a read before the write; the grammar only has to
     // admit the form.
-    // `prec.dynamic` because this is a genuine ambiguity that only the runtime
-    // can settle: `graph.Graph<string> g` is a declaration of a generic type,
-    // but it also parses as the comparison chain `(graph.Graph < string) > g`.
-    // Both are valid shapes for the expression grammar, so the conflict is not
-    // resolvable statically - without a dynamic preference the parser picks the
-    // comparison and an uninitialized generic declaration highlights as
-    // arithmetic. A static `prec` does not reach it; GLR needs the tiebreak.
+    // A generic declaration shares its `name<type>` prefix with a comparison.
+    // Prefer the declaration once the following variable name makes it complete.
+    // Without the dynamic preference, editor recovery can highlight the prefix
+    // as arithmetic instead of a type.
     typed_declaration: $ => prec.dynamic(1, seq(
       field('type', $.type_name),
       field('name', $.identifier),
@@ -330,14 +328,19 @@ module.exports = grammar({
       repeat(seq(choice_of(syntax.operators.comparison.filter(op => op.symbol === '==' || op.symbol === '!=').map(op => op.symbol)), $.comparison_expression))
     )),
 
-    // `in` is a keyword rather than an entry in operators.comparison, but it
-    // binds at this level: looser than `+`, tighter than `==`.
+    // Relational comparisons return bool, which cannot be compared again.
+    // Membership can consume bool, so it may follow a comparison or another
+    // membership test. Limiting `<` recovery also keeps malformed generic-looking
+    // input from producing a long chain of speculative comparison parses.
     comparison_expression: $ => prec.left(seq(
       $.sum_expression,
-      repeat(seq(
-        choice(choice_of(syntax.operators.comparison.map(op => op.symbol)), 'in'),
+      optional(seq(
+        choice_of(syntax.operators.comparison
+          .filter(op => op.symbol !== '==' && op.symbol !== '!=')
+          .map(op => op.symbol)),
         $.sum_expression
-      ))
+      )),
+      repeat(seq('in', $.sum_expression))
     )),
 
     sum_expression: $ => prec.left(seq(

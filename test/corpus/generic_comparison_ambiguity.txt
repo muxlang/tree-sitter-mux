@@ -1,0 +1,356 @@
+==================
+Qualified generic declaration
+==================
+graph.Graph<string> g
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (typed_declaration
+      (type_name
+        (type_path
+          (identifier)
+          (identifier)
+          (type_args
+            (type_arg_list
+              (type_arg
+                (identifier))))))
+      (identifier))))
+
+==================
+Nested generic declaration
+==================
+map<string, set<int>> values
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (typed_declaration
+      (type_name
+        (type_path
+          (identifier)
+          (type_args
+            (type_arg_list
+              (type_arg
+                (identifier))
+              (type_arg
+                (type_name
+                  (type_path
+                    (identifier)
+                    (type_args
+                      (type_arg_list
+                        (type_arg
+                          (identifier)))))))))))
+      (identifier))))
+
+==================
+Generic function call
+==================
+identity<int>(1)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (expression_statement
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (call_expression
+                            (call_target
+                              (identifier))
+                            (type_args
+                              (type_arg_list
+                                (type_arg
+                                  (identifier))))
+                            (argument_list
+                              (expression
+                                (logic_or_expression
+                                  (logic_and_expression
+                                    (equality_expression
+                                      (comparison_expression
+                                        (sum_expression
+                                          (product_expression
+                                            (power_expression
+                                              (unary_expression
+                                                (postfix_expression
+                                                  (primary_expression
+                                                    (literal
+                                                      (int_literal))))))))))))))))))))))))))))
+
+==================
+Single comparison
+==================
+a < b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (expression_statement
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (identifier)))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (identifier)))))))))))))))
+
+==================
+Ambiguous sequence remains a generic declaration
+==================
+a < b > c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (typed_declaration
+      (type_name
+        (type_path
+          (identifier)
+          (type_args
+            (type_arg_list
+              (type_arg
+                (identifier))))))
+      (identifier))))
+
+==================
+Comparison result in a boolean list
+==================
+auto result = 1 < 2 in [true]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (auto_declaration
+      (identifier)
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (int_literal))))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (int_literal))))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (list_literal
+                              (collection_elements
+                                (expression
+                                  (logic_or_expression
+                                    (logic_and_expression
+                                      (equality_expression
+                                        (comparison_expression
+                                          (sum_expression
+                                            (product_expression
+                                              (power_expression
+                                                (unary_expression
+                                                  (postfix_expression
+                                                    (primary_expression
+                                                      (literal
+                                                        (boolean)))))))))))))))))))))))))))))
+
+==================
+Repeated membership of boolean results
+==================
+auto result = 1 in [1] in [true]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (auto_declaration
+      (identifier)
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (int_literal))))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (list_literal
+                              (collection_elements
+                                (expression
+                                  (logic_or_expression
+                                    (logic_and_expression
+                                      (equality_expression
+                                        (comparison_expression
+                                          (sum_expression
+                                            (product_expression
+                                              (power_expression
+                                                (unary_expression
+                                                  (postfix_expression
+                                                    (primary_expression
+                                                      (literal
+                                                        (int_literal)))))))))))))))))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (list_literal
+                              (collection_elements
+                                (expression
+                                  (logic_or_expression
+                                    (logic_and_expression
+                                      (equality_expression
+                                        (comparison_expression
+                                          (sum_expression
+                                            (product_expression
+                                              (power_expression
+                                                (unary_expression
+                                                  (postfix_expression
+                                                    (primary_expression
+                                                      (literal
+                                                        (boolean)))))))))))))))))))))))))))))
+
+==================
+Equality binds outside membership
+==================
+auto result = true == 1 in [1]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (auto_declaration
+      (identifier)
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (boolean)))))))))
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (int_literal))))))))
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (list_literal
+                              (collection_elements
+                                (expression
+                                  (logic_or_expression
+                                    (logic_and_expression
+                                      (equality_expression
+                                        (comparison_expression
+                                          (sum_expression
+                                            (product_expression
+                                              (power_expression
+                                                (unary_expression
+                                                  (postfix_expression
+                                                    (primary_expression
+                                                      (literal
+                                                        (int_literal)))))))))))))))))))))))))))))
+
+==================
+Boolean equality may chain
+==================
+auto result = true == false == true
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (auto_declaration
+      (identifier)
+      (expression
+        (logic_or_expression
+          (logic_and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (boolean)))))))))
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (boolean)))))))))
+              (comparison_expression
+                (sum_expression
+                  (product_expression
+                    (power_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (literal
+                              (boolean))))))))))))))))

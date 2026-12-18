@@ -79,6 +79,8 @@ jobs:
           fi
       - name: Corpus tests
         run: tree-sitter test
+      - name: Malformed comparison recovery
+        run: bash scripts/test-grammar-stress.sh
 
   parser_abi_compatibility:
     name: Parser ABI compatibility (${{ matrix.os }})
