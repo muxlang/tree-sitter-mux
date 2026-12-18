@@ -57,11 +57,14 @@ booleans. Equality binds outside these expressions.
 npm install -g tree-sitter-cli@0.26.8
 tree-sitter generate grammar.js   # regenerates src/parser.c (committed - commit it)
 tree-sitter test                  # run corpus tests
-bash scripts/test-grammar-stress.sh # check malformed comparison recovery
 tree-sitter parse <file.mux>      # parse a file
 ```
 
-CI runs `tree-sitter generate` + `tree-sitter test` plus a SonarQube scan.
+On Linux, run `bash scripts/test-grammar-stress.sh` to check malformed comparison
+recovery under a time and memory limit. It uses GNU `timeout`; CI runs it on
+Ubuntu.
+
+CI runs parser generation, the corpus and stress tests, and a SonarQube scan.
 
 ---
 
